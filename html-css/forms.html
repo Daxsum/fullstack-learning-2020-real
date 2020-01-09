@@ -2,47 +2,49 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>HTML Forms</title>
+    <title>HTML Form Validation</title>
     <style>
-        form { max-width: 500px; margin: 20px; }
+        form { max-width: 500px; margin: 20px; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
         label { display: block; margin-top: 10px; font-weight: bold; }
-        input, textarea, select { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; }
-        button { margin-top: 15px; padding: 10px 20px; background-color: #4CAF50; color: white; border: none; cursor: pointer; }
+        input, textarea, select { width: 100%; padding: 10px; margin-top: 5px; box-sizing: border-box; border: 1px solid #ddd; border-radius: 4px; }
+        input:invalid { border-color: #f44336; }
+        input:valid { border-color: #4CAF50; }
+        button { margin-top: 15px; padding: 12px 24px; background-color: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
         button:hover { background-color: #45a049; }
+        .error { color: #f44336; font-size: 14px; }
     </style>
 </head>
 <body>
-    <h1>Contact Form</h1>
+    <h1>Registration Form with Validation</h1>
 
-    <form action="/submit" method="POST">
-        <label for="name">Full Name:</label>
-        <input type="text" id="name" name="name" placeholder="Enter your name">
+    <form action="/register" method="POST">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required minlength="3" maxlength="20" placeholder="3-20 characters">
 
         <label for="email">Email:</label>
-        <input type="email" id="email" name="email" placeholder="your@email.com">
-
-        <label for="phone">Phone:</label>
-        <input type="tel" id="phone" name="phone" placeholder="+1 (234) 567-8900">
+        <input type="email" id="email" name="email" required placeholder="valid@email.com">
 
         <label for="password">Password:</label>
-        <input type="password" id="password" name="password">
+        <input type="password" id="password" name="password" required minlength="8" placeholder="Minimum 8 characters">
+
+        <label for="confirm-password">Confirm Password:</label>
+        <input type="password" id="confirm-password" name="confirm-password" required minlength="8">
 
         <label for="age">Age:</label>
-        <input type="number" id="age" name="age" min="1" max="120">
+        <input type="number" id="age" name="age" required min="18" max="100">
 
-        <label for="country">Country:</label>
-        <select id="country" name="country">
-            <option value="">Select a country</option>
-            <option value="us">United States</option>
-            <option value="uk">United Kingdom</option>
-            <option value="ca">Canada</option>
-            <option value="au">Australia</option>
-        </select>
+        <label for="website">Website (optional):</label>
+        <input type="url" id="website" name="website" placeholder="https://example.com">
 
-        <label for="message">Message:</label>
-        <textarea id="message" name="message" rows="4" placeholder="Your message here..."></textarea>
+        <label for="bio">Bio:</label>
+        <textarea id="bio" name="bio" required minlength="10" maxlength="500" rows="4" placeholder="Tell us about yourself (10-500 characters)"></textarea>
 
-        <button type="submit">Submit</button>
+        <label>
+            <input type="checkbox" name="terms" required>
+            I agree to the terms and conditions
+        </label>
+
+        <button type="submit">Register</button>
     </form>
 </body>
 </html>
