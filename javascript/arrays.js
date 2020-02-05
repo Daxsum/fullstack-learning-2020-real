@@ -1,65 +1,72 @@
-// JavaScript Arrays and Methods
+// Advanced Array Methods
 
-// Creating arrays
-let fruits = ["apple", "banana", "orange"];
-let numbers = [1, 2, 3, 4, 5];
-let mixed = [1, "hello", true, null, {name: "John"}];
+let numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
-// Array length
-console.log("Fruits count:", fruits.length);
+// MAP - Transform each element
+let doubled = numbers.map(num => num * 2);
+console.log("Doubled:", doubled);
 
-// Accessing elements
-console.log("First fruit:", fruits[0]);
-console.log("Last fruit:", fruits[fruits.length - 1]);
+let squared = numbers.map(num => num ** 2);
+console.log("Squared:", squared);
 
-// Adding elements
-fruits.push("grape");           // Add to end
-console.log("After push:", fruits);
+// FILTER - Keep elements that match condition
+let evens = numbers.filter(num => num % 2 === 0);
+console.log("Even numbers:", evens);
 
-fruits.unshift("strawberry");   // Add to beginning
-console.log("After unshift:", fruits);
+let greaterThanFive = numbers.filter(num => num > 5);
+console.log("Greater than 5:", greaterThanFive);
 
-// Removing elements
-let lastFruit = fruits.pop();   // Remove from end
-console.log("Removed:", lastFruit);
+// REDUCE - Combine all elements into single value
+let sum = numbers.reduce((acc, num) => acc + num, 0);
+console.log("Sum:", sum);
 
-let firstFruit = fruits.shift(); // Remove from beginning
-console.log("Removed:", firstFruit);
+let product = numbers.reduce((acc, num) => acc * num, 1);
+console.log("Product:", product);
 
-// Finding elements
-let index = fruits.indexOf("banana");
-console.log("Banana is at index:", index);
+// FIND - Get first element that matches
+let firstEven = numbers.find(num => num % 2 === 0);
+console.log("First even:", firstEven);
 
-let hasMango = fruits.includes("mango");
-console.log("Has mango:", hasMango);
+// FINDINDEX - Get index of first match
+let indexOfEight = numbers.findIndex(num => num === 8);
+console.log("Index of 8:", indexOfEight);
 
-// Slicing (doesn't modify original)
-let citrus = fruits.slice(1, 3);
-console.log("Sliced:", citrus);
-console.log("Original:", fruits);
+// SOME - Check if any element matches
+let hasLargeNumber = numbers.some(num => num > 100);
+console.log("Has number > 100:", hasLargeNumber);
 
-// Splicing (modifies original)
-let removed = fruits.splice(1, 2, "kiwi", "mango");
-console.log("Removed:", removed);
-console.log("After splice:", fruits);
+// EVERY - Check if all elements match
+let allPositive = numbers.every(num => num > 0);
+console.log("All positive:", allPositive);
 
-// Joining arrays
-let veggies = ["carrot", "broccoli"];
-let food = fruits.concat(veggies);
-console.log("Combined:", food);
+// FOREACH - Execute function for each element
+console.log("\nForEach iteration:");
+numbers.forEach((num, index) => {
+    console.log(`Index ${index}: ${num}`);
+});
 
-// Array to string
-console.log("Joined:", fruits.join(", "));
+// Chaining methods
+let result = numbers
+    .filter(num => num % 2 === 0)
+    .map(num => num * 3)
+    .reduce((acc, num) => acc + num, 0);
 
-// Reversing
-let reversed = [1, 2, 3, 4, 5].reverse();
-console.log("Reversed:", reversed);
+console.log("\nChained result:", result);
 
-// Sorting
-let names = ["Charlie", "Alice", "Bob"];
-names.sort();
-console.log("Sorted names:", names);
+// Working with objects
+let users = [
+    { name: "John", age: 25, active: true },
+    { name: "Jane", age: 30, active: false },
+    { name: "Bob", age: 35, active: true },
+    { name: "Alice", age: 28, active: true }
+];
 
-let nums = [3, 1, 4, 1, 5, 9, 2, 6];
-nums.sort((a, b) => a - b);
-console.log("Sorted numbers:", nums);
+let activeUsers = users.filter(user => user.active);
+console.log("\nActive users:", activeUsers);
+
+let names = users.map(user => user.name);
+console.log("Names:", names);
+
+let totalAge = users.reduce((sum, user) => sum + user.age, 0);
+let averageAge = totalAge / users.length;
+console.log("Average age:", averageAge);
