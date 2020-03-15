@@ -1,0 +1,1 @@
+import React from 'react';\nfunction Component() {{ return <div>Component</div>; }}\nexport default Component;
