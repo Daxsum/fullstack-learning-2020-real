@@ -1,0 +1,1 @@
+// Algorithm practice\nfunction solution() {{ return true; }}
